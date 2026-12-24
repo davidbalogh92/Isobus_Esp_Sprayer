@@ -27,7 +27,7 @@ jobs:
         run: python tools/pool/generate_pool.py --check
       - name: PC-s fordítás (vezérlőmag + ISOBUS réteg)
         run: |
-          cmake -S host -B build-host -DCMAKE_BUILD_TYPE=Release
+          cmake -S host -B build-host -DCMAKE_BUILD_TYPE=Release -DSPRAYER_VIRTUAL_IMPLEMENT=ON
           cmake --build build-host -j 4
       - name: Unit tesztek + pool ellenőrzés + ISOBUS szimuláció (4 terminálméret)
         run: ctest --test-dir build-host --output-on-failure
@@ -146,6 +146,25 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 2
+
+  virtual:
+    name: Virtuális munkagép (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fordítás
+        run: |
+          cmake -S host -B build-host -DSPRAYER_VIRTUAL_IMPLEMENT=ON
+          cmake --build build-host --config Release --target virtual_sprayer
+      - name: Teszt hardver nélkül
+        run: ctest --test-dir build-host -C Release -R "^virtual_implement$" --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PERMETEZO-virtualis
+          path: build-host/Release/virtual_sprayer.exe
+          if-no-files-found: error
+          retention-days: 30
 
   release:
     name: Letölthető .bin fájlok (GitHub Release)

@@ -421,6 +421,12 @@ ctest --test-dir build-host --output-on-failure
 **Web demo on a PC:** `cmake -S host -B build-host -DSPRAYER_WEB_DEMO=ON && cmake --build build-host`, then
 `./build-host/web_demo` → <http://localhost:8080> (simulated machine; the Windows program can connect to it too).
 
+`-DSPRAYER_VIRTUAL_IMPLEMENT=ON`, then `./build-host/virtual_sprayer --interface 127.0.0.1:30004` – virtual implement:
+the sprayer as a PC program on a real terminal such as AgIsoVirtualTerminal, without hardware, over a TCP hub or a
+CANlink (`--speed 8` if there is no tractor on the bus). Hub, terminal and virtual tractor:
+[try ISOBUS at home](https://gunicsba.github.io/ISOBUS/otthoni_proba_en.html) / virtuális munkagép: a permetező PC-s
+programként egy valódi terminálon ([ISOBUS otthoni próba](https://gunicsba.github.io/ISOBUS/otthoni_proba_hu.html)).
+
 **Licence / Licenc:** [GNU GPL v3](LICENSE) (see also [NOTICE](NOTICE)) – free to use, modify and share; modified
 versions that are distributed must stay open under the same licence. Provided **without any warranty and without
 liability** (GPL sections 15–16). Third-party components keep their own licences. /
